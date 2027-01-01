@@ -1,5 +1,5 @@
 /*
-	Firmware Version 1.9
+  Firmware Version 1.9
   Minimum Quantity Lubrication
   Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
 
@@ -268,9 +268,6 @@ spit_stat = 1;                            // Flag indicating that spit mode has 
 }
 void moveStepper(long delay) {
 // Open mist valve and run stepper at desired speed
-#ifdef PROBOARD
-digitalWrite(outMistValve, HIGH);
-#else
 digitalWrite(outMistValve, LOW);
 #endif
 digitalWrite(outEna, LOW);
@@ -281,9 +278,6 @@ mist_valve = 1;
 }
 void stopStepper() {
 digitalWrite(outEna, HIGH);
-#ifdef PROBOARD
-digitalWrite(outMistValve, LOW);
-#else
 digitalWrite(outMistValve, HIGH);
 #endif
 mist_valve = 0;
@@ -312,17 +306,11 @@ iconvalue++;
 }
 }
 void openAirValve() {
-#ifdef PROBOARD
-digitalWrite(outAirValve, HIGH);
-#else
 digitalWrite(outAirValve, LOW);
 #endif
 air_valve = 1;
 }
 void closeAirValve() {
-#ifdef PROBOARD
-digitalWrite(outAirValve, LOW);
-#else
 digitalWrite(outAirValve, HIGH);
 #endif
 air_valve = 0;
