@@ -1,5 +1,5 @@
 MQL / MMS
-Minimum Quantity Lubricationsystem / Minimalmengenschmierung to be used for milling on a CNC or a lathe.
+Minimum Quantity Lubricationsystem / Minimalmengenschmierung to be used for milling or on a lathe.
 Based on the system created by Sebastian End @ END-CNC.
 Unfortunally it has been discontinued so I made my own based on his sourcecode.
 I´m using a 2,4" I2C Oled-Display with SSD1309 chip, others may be used as well.
