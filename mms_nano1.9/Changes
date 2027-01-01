@@ -1,0 +1,8 @@
+Drain function added:
+To use it turn down pump to 0ml/h an press spit-button.
+This will switch the coolantrelais, reverse the pumpdirection and drain the coolantline. 
+Useful e.g. if you want to use air only while milling wood or to prevent dripping at the end of a millingjob.
+
+Startuplogo (MKS) added 
+
+Switched to newer Version of Adafruit_SH110X for SH1106 when using a 1.3" OLED-display
