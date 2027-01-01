@@ -1,28 +1,23 @@
 /*
-
-  ColdEND v1.9 Minimum Quantity Lubrication
-  https://www.end-cnc-shop.de/geloetetes/3/pumpen-steuerung-1.5-bauteile-set
-
+	Firmware Version 1.9
+  Minimum Quantity Lubrication
   Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
 
   Based on firmware by:
   Sebastian End / END-CNC
   Daniel Seoane / SeoGeo
+  Tilman 
+  Peter Dammerau / Talla83.de
 
-  Rewritten by Tilman, 2020-09-08
-  New motor control, fast screen refresh rate and pump icon added by Talla83.de, 2020-09-21
-
-  Last edited by MKS: 2026-12-30
-  Added OLED 2.42" with SSD1309
-  Added Drainfunction  
+  Last edited by MKS:
+	Drain function added: 2026-12-30
+  MKS Start logo added: 2026-12-31
+  Switched to newer Version of Adafruit_SH110X for SH1106 2027-01-01
 
 */
 
 
 // ------------------------ CONFIGURATION START -------------------------------------------------------------------
-
-// Board
-// #define PROBOARD                            // Uncomment for ColdEND PUMPBoard PRO
 
 // Display
  //#define SSD1306                             // Uncomment for OLED with SSD1306 controller z.B. 2.42" OLED
@@ -35,21 +30,21 @@
 //#define BRIGHTNESS 6                        // Brightness of LED displays
 
 // Mist and spit
-#define max_flow_rate 125UL                // Maximum coolant flow rate (see table in README.md)
+#define max_flow_rate 125UL                 // Maximum coolant flow rate (see table in README.md)
 #define fast_flow_rate 80                   // Fast mode flow rate value 80= 115rpm /125=74rpm / 250=37rpm
 #define drain_flow_rate 80                  // NEU: Drain mode flow rate value
 #define spit_flow_rate 80                   // Spit mode flow rate value 80= 115rpm /125=74rpm / 250=37rpm
 #define spit_min_time 1000                  // Spit mode minimum time in milliseconds
 #define spit_max_time 8000                  // Spit mode maximum time in milliseconds
-#define min_ml_per_hour 0.4                   // Minimum milliliter per hour
+#define min_ml_per_hour 0.4                 // Minimum milliliter per hour
 #define max_ml_per_hour 250                 // Maximum milliliter per hour (needs to be metered before)
 
 
 // Operator control
 // #define linear_control                      // Choose between linear and exponential flow control
-#define smooth_filter 0.05                  // Exponential filter to smooth potentiometer values
-#define screen_delay 100                    // Minimum delay between two screen refreshes in milliseconds
-#define switch_debounce 30                  // Delay time in milliseconds to debounce switch
+#define smooth_filter 0.05                    // Exponential filter to smooth potentiometer values
+#define screen_delay 100                      // Minimum delay between two screen refreshes in milliseconds
+#define switch_debounce 30                   // Delay time in milliseconds to debounce switch
 // #define momentary_switch                    // Choose between normal switches and momentary switches
 // #define ext_mist_ctrl                       // Uncomment to use Air switch for external mist control
                                             // Attention: ext_mist_ctrl requires momentary switches!
@@ -58,19 +53,6 @@
 
 
 // Pinout
-#ifdef PROBOARD
-  #define potMist A0                        // Mist potentiometer pin
-  #define potSpit A1                        // Spit potentiometer pin
-  #define outDir 2                          // Direction pin
-  #define outStep 3                         // Step pin
-  #define outEna 4                          // Enable pin
-  #define inFast 7                          // Fast switch
-  #define inMist 6                          // Mist switch
-  #define inAir 5                           // Air switch or external mist switch
-  #define outAirValve 8                     // Air valve pin
-  #define outMistValve 9                    // Mist valve pin
-  #define outSpitLED 12                     // Spit LED pin
-#else
   #define potMist A0                        // Mist potentiometer pin
   #define potSpit A1                        // Spit potentiometer pin
   #define outDir 2                          // Direction pin
