@@ -1,0 +1,24 @@
+{
+    "Header": {
+        "Comment": "All values are metric (mm)",
+        "CreationDate": "2027-01-01T15:40:42Z",
+        "GenerationSoftware": {
+            "Application": "Fusion Electronics",
+            "Vendor": "Autodesk",
+            "Version": "9.7.0"
+        },
+        "Part": "Single"
+    },
+    "Overall": {
+        "BoardThickness": 1.6608,
+        "LayerNumber": 2,
+        "Name": {
+            "ProjectId": "MMS_Nano"
+        },
+        "Owner": "Markus Schmidt <mks67@web.de>",
+        "Size": {
+            "X": 81.28,
+            "Y": 80
+        }
+    }
+}
